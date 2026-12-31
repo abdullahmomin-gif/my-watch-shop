@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chronos | Luxury Watches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --mc-1: #ff6a00;
+      --mc-2: #ee0979;
+      --mc-3: #7b2ff7;
+      --mc-4: #00c6ff;
+      --mc-5: #00d68f;
+      --mc-gradient: linear-gradient(90deg, #ff6a00, #ee0979, #7b2ff7, #00c6ff, #00d68f);
+      --mc-gradient-soft: linear-gradient(135deg, rgba(255,106,0,0.18), rgba(238,9,121,0.18), rgba(123,47,247,0.18), rgba(0,198,255,0.18), rgba(0,214,143,0.18));
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== NAVBAR ===== */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .top-accent {
+      height: 4px;
+      width: 100%;
+      background: var(--mc-gradient);
+      background-size: 200% 100%;
+      animation: shimmer 8s linear infinite;
+    }
+
+    .top-contact {
+      background: rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px;
+      color: #d7d7d7;
+    }
+
+    .top-contact-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 8px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-contact span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-contact .contact-label {
+      color: #ffb36b;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .top-contact a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .nav {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, #f7d774, #ff8a5c, #f062c0, #7fd7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: linear-gradient(90deg, rgba(255,106,0,0.2), rgba(123,47,247,0.2), rgba(0,198,255,0.2));
+      -webkit-background-clip: text;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--mc-gradient);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-links li { position: relative; }
+    .has-dropdown > a { display: inline-flex; align-items: center; gap: 6px; }
+    .caret { font-size: 10px; line-height: 1; opacity: 0.8; transition: transform 0.2s ease; margin-top: 2px; }
+    .has-dropdown:hover .caret, .has-dropdown:focus-within .caret { transform: rotate(180deg); }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 14px);
+      left: 0;
+      min-width: 220px;
+      background: rgba(18,18,22,0.98);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      display: none;
+      z-index: 1200;
+      backdrop-filter: blur(10px);
+    }
+    .dropdown-menu::before { content: ''; position: absolute; top: -10px; left: 0; right: 0; height: 10px; }
+    .dropdown-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ffbf7a;
+      padding: 10px 12px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 6px;
+    }
+    .has-dropdown:nth-child(3) .dropdown-title { color: #7fd7ff; }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #e6e6e6;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+      text-transform: none;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .dropdown-menu a::after { display: none !important; }
+    .dropdown-menu a:hover { background: rgba(255,255,255,0.07); color: #fff; }
+    .has-dropdown:hover .dropdown-menu,
+    .has-dropdown:focus-within .dropdown-menu { display: block; }
+
+    .nav-cta {
+      background: var(--mc-gradient);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 8px 24px rgba(123, 47, 247, 0.28);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(238, 9, 121, 0.32);
+    }
+
+    /* ===== HERO SLIDER ===== */
+    .hero-slider {
+      position: relative;
+      margin-top: 118px;
+      height: calc(100vh - 118px);
+      min-height: 680px;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+
+    .hero-slider-container {
+      height: 100%;
+    }
+
+    .hero-slider .slide,
+    .hero-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.02);
+    }
+
+    .hero-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8,8,10,0.88) 0%, rgba(8,8,10,0.62) 35%, rgba(8,8,10,0.25) 70%, rgba(8,8,10,0.35) 100%),
+        linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.45) 100%);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-slide-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 40px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-slide-content h1,
+    .hero-slide-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.12;
+      margin-bottom: 18px;
+      max-width: 760px;
+    }
+
+    .hero-slide-content h2 {
+      font-size: clamp(34px, 5vw, 60px);
+      margin-top: 8px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #ff6a00, #ee0979, #7b2ff7, #00c6ff, #00d68f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-slide-content p {
+      font-size: 18px;
+      color: #e1e1e1;
+      max-width: 620px;
+      margin-bottom: 30px;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-contact-card {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 14px;
+      max-width: 860px;
+    }
+
+    .hero-contact-card.compact {
+      max-width: 760px;
+    }
+
+    .hero-contact-item {
+      background: rgba(10, 10, 12, 0.52);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    }
+
+    .hero-contact-item:nth-child(1) { border-left: 4px solid #00d68f; }
+    .hero-contact-item:nth-child(2) { border-left: 4px solid #ff8a5c; }
+
+    .hc-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #cfcfcf;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .hc-value {
+      color: #fff;
+      font-size: 15px;
+      line-height: 1.6;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hero-nav {
+      top: 50%;
+      width: 52px;
+      height: 52px;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.25);
+      z-index: 20;
+    }
+
+    .hero-dots {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      margin-top: 0;
+    }
+
+    .hero-dots .dot {
+      background: rgba(255,255,255,0.35);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .hero-dots .dot.active {
+      background: linear-gradient(90deg, #ff6a00, #00c6ff);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 20px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #f0f0f0;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00d68f;
+      box-shadow: 0 0 0 6px rgba(0, 214, 143, 0.12);
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      color: #d2d2d2;
+      max-width: 520px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--mc-gradient);
+      color: #fff;
+      padding: 16px 36px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      box-shadow: 0 10px 30px rgba(238, 9, 121, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(0, 198, 255, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(255,255,255,0.03);
+      color: #f5f5f5;
+      padding: 16px 36px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-outline:hover {
+      border-color: #7fd7ff;
+      color: #fff;
+      background: rgba(0, 198, 255, 0.1);
+    }
+
+    .hero-stats {
+      margin-top: 38px;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      min-width: 120px;
+    }
+
+    .stat .value {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .stat:nth-child(1) .value { color: #ff9a5c; }
+    .stat:nth-child(2) .value { color: #7fd7ff; }
+    .stat:nth-child(3) .value { color: #7dffbf; }
+
+    .stat .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #b8b8b8;
+    }
+
+    /* ===== SLIDER SECTION ===== */
+    .slider-section {
+      padding: 100px 0 80px;
+      background: linear-gradient(180deg, #0f0f0f 0%, #101018 100%);
+      position: relative;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 50px;
+      padding: 0 20px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      background: var(--mc-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: #a8a8a8;
+      font-size: 16px;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .slider-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .slider-container::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 18px;
+      padding: 1px;
+      background: linear-gradient(120deg, rgba(255,106,0,0.6), rgba(238,9,121,0.4), rgba(0,198,255,0.5), rgba(0,214,143,0.4));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 480px;
+      position: relative;
+    }
+
+    .hero-slider .slide {
+      height: 100%;
+      min-height: 680px;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slide-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.45) 25%, rgba(0,0,0,0.88));
+    }
+
+    .slide-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .slide:nth-child(1) .slide-tag { background: linear-gradient(90deg, #ff6a00, #ee0979); }
+    .slide:nth-child(2) .slide-tag { background: linear-gradient(90deg, #00a6ff, #00d68f); }
+    .slide:nth-child(3) .slide-tag { background: linear-gradient(90deg, #f7b733, #fc4a1a); }
+    .slide:nth-child(4) .slide-tag { background: linear-gradient(90deg, #7b2ff7, #00c6ff); }
+
+    .slide-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .slide-overlay p {
+      color: #e4e4e4;
+      font-size: 15px;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.3s;
+    }
+
+    .slider-btn:hover {
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .prev { left: 20px; }
+    .next { right: 20px; }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #444;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .dot.active {
+      background: linear-gradient(90deg, #ff6a00, #00c6ff);
+      width: 28px;
+      border-radius: 999px;
+    }
+
+    /* ===== PRODUCTS ===== */
+    .products {
+      padding: 100px 30px;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .products::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      right: 30px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(123,47,247,0.18), transparent 68%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: -10px 0 34px;
+    }
+    .filter-btn {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: #e8e8e8;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.28); }
+    .filter-btn.active { background: var(--mc-gradient); color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(238, 9, 121, 0.22); }
+    .product-cat { display: inline-block; margin-bottom: 10px; padding: 5px 10px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: rgba(255,255,255,0.06); color: #d9d9d9; border: 1px solid rgba(255,255,255,0.08); }
+    .product-card[data-category="collection"] .product-cat { color: #ffd08a; background: rgba(247,183,51,0.12); border-color: rgba(247,183,51,0.25); }
+    .product-card[data-category="watches"] .product-cat { color: #7fd7ff; background: rgba(0,198,255,0.1); border-color: rgba(0,198,255,0.22); }
+    .product-card.is-hidden { display: none; }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .product-card {
+      background: #141418;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--mc-gradient));
+      z-index: 2;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+      border-color: rgba(255,255,255,0.14);
+    }
+
+    .product-card:nth-child(1) { --card-accent: linear-gradient(90deg, #ff6a00, #ee0979); }
+    .product-card:nth-child(2) { --card-accent: linear-gradient(90deg, #00a6ff, #00d68f); }
+    .product-card:nth-child(3) { --card-accent: linear-gradient(90deg, #f7b733, #fc4a1a); }
+    .product-card:nth-child(4) { --card-accent: linear-gradient(90deg, #7b2ff7, #00c6ff); }
+    .product-card:nth-child(5) { --card-accent: linear-gradient(90deg, #ff7eb3, #ff758c); }
+    .product-card:nth-child(6) { --card-accent: linear-gradient(90deg, #43e97b, #38f9d7); }
+    .product-card:nth-child(7) { --card-accent: linear-gradient(90deg, #f7971e, #ffd200); }
+    .product-card:nth-child(8) { --card-accent: linear-gradient(90deg, #667eea, #764ba2); }
+
+    .product-img {
+      height: 280px;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .product-card:hover .product-img img {
+      transform: scale(1.08);
+    }
+
+    .product-info {
+      padding: 22px;
+    }
+
+    .product-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .product-info .brand {
+      color: #d4af37;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .product-card:nth-child(1) .brand { color: #ff8a5c; }
+    .product-card:nth-child(2) .brand { color: #54d6ff; }
+    .product-card:nth-child(3) .brand { color: #ffc86b; }
+    .product-card:nth-child(4) .brand { color: #b18cff; }
+    .product-card:nth-child(5) .brand { color: #ff9ec0; }
+    .product-card:nth-child(6) .brand { color: #7dffbf; }
+    .product-card:nth-child(7) .brand { color: #ffd36a; }
+    .product-card:nth-child(8) .brand { color: #a89bff; }
+
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .product-info .price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .color-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .color-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.06);
+    }
+
+    .product-info .btn-sm {
+      display: inline-block;
+      padding: 10px 18px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #f2f2f2;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      border-radius: 999px;
+      transition: all 0.3s;
+    }
+
+    .product-info .btn-sm:hover {
+      background: var(--card-accent, var(--mc-gradient));
+      color: #fff;
+      border-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      background: #0d0d12;
+      padding: 80px 30px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .features-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      text-align: center;
+    }
+
+    .feature-item {
+      padding: 28px 22px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.16);
+    }
+
+    .feature-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin: 16px 0 8px;
+    }
+
+    .feature-item p {
+      color: #a6a6a6;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: #fff;
+    }
+
+    .feature-item:nth-child(1) .feature-icon { background: linear-gradient(135deg, #ff6a00, #ee0979); }
+    .feature-item:nth-child(2) .feature-icon { background: linear-gradient(135deg, #00a6ff, #00d68f); }
+    .feature-item:nth-child(3) .feature-icon { background: linear-gradient(135deg, #7b2ff7, #00c6ff); }
+    .feature-item:nth-child(4) .feature-icon { background: linear-gradient(135deg, #f7b733, #fc4a1a); }
+
+    /* ===== NEWSLETTER ===== */
+    .newsletter {
+      padding: 70px 30px;
+      background: linear-gradient(135deg, rgba(255,106,0,0.12), rgba(123,47,247,0.12), rgba(0,198,255,0.12));
+    }
+
+    .newsletter-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px;
+      border-radius: 20px;
+      background: rgba(10,10,14,0.72);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(8px);
+    }
+
+    .newsletter h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .newsletter p {
+      color: #bfbfbf;
+      max-width: 520px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: min(100%, 420px);
+    }
+
+    .newsletter-form input {
+      flex: 1 1 220px;
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .newsletter-form input::placeholder {
+      color: #9a9a9a;
+    }
+
+    .newsletter-form button {
+      padding: 14px 22px;
+      border: none;
+      border-radius: 999px;
+      background: var(--mc-gradient);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #080808;
+      padding: 60px 30px 30px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .footer-brand p {
+      color: #888;
+      font-size: 14px;
+      max-width: 280px;
+    }
+
+    .footer-contact {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+      max-width: 340px;
+    }
+
+    .footer-contact p {
+      color: #b8b8b8;
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: none;
+    }
+
+    .footer-contact strong {
+      color: #f0f0f0;
+    }
+
+    .footer-contact a {
+      color: #7fd7ff;
+      text-decoration: none;
+    }
+
+    .footer-contact a:hover {
+      color: #ff9a5c;
+    }
+
+    .footer-col h5 {
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      color: #f0c86a;
+    }
+
+    .footer-col:nth-child(2) h5 { color: #ff8a5c; }
+    .footer-col:nth-child(3) h5 { color: #7fd7ff; }
+    .footer-col:nth-child(4) h5 { color: #7dffbf; }
+
+    .footer-col a {
+      display: block;
+      color: #aaa;
+      text-decoration: none;
+      font-size: 14px;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover {
+      color: #d4af37;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: #666;
+      font-size: 13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .footer-content { grid-template-columns: 1fr 1fr; }
+      .hero-slider { min-height: 620px; height: auto; }
+      .hero-slide { min-height: 620px; }
+      .hero-slide-content { padding: 70px 24px 90px; }
+      .hero-contact-card { grid-template-columns: 1fr; }
+      .newsletter-inner { padding: 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-content { grid-template-columns: 1fr; }
+      .top-contact-inner { padding: 8px 16px; }
+      .nav { padding: 14px 20px; }
+      .hero-slider { margin-top: 132px; min-height: 560px; }
+      .hero-slide { min-height: 560px; }
+      .hero-slide-content p { font-size: 16px; }
+      .hero-buttons { flex-direction: column; align-items: flex-start; }
+      .hero-nav { width: 44px; height: 44px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .product-meta { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="top-accent"></div>
+    <div class="top-contact">
+      <div class="top-contact-inner">
+        <span><span class="contact-label">Phone:</span> <a href="tel:01515253203">01515253203</a></span>
+        <span><span class="contact-label">Address:</span> 100ft, Madani Avenue, Dhaka-1212, Vatara, Noyabari</span>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="logo">CHRONOS</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li class="has-dropdown">
+          <a href="#products" data-filter-link="collection">Collection <span class="caret">&#9662;</span></a>
+          <div class="dropdown-menu">
+            <div class="dropdown-title">Collection</div>
+            <a href="#products" data-filter-link="collection" data-product="Midnight Pro">Midnight Pro</a>
+            <a href="#products" data-filter-link="collection" data-product="Heritage Gold">Heritage Gold</a>
+            <a href="#products" data-filter-link="collection" data-product="Rose Elegance">Rose Elegance</a>
+            <a href="#products" data-filter-link="collection" data-product="Classic White">Classic White</a>
+            <a href="#products" data-filter-link="collection" data-product="Noir Classic">Noir Classic</a>
+          </div>
+        </li>
+        <li class="has-dropdown">
+          <a href="#products" data-filter-link="watches">Watches <span class="caret">&#9662;</span></a>
+          <div class="dropdown-menu">
+            <div class="dropdown-title">Watches</div>
+            <a href="#products" data-filter-link="watches" data-product="Deep Blue">Deep Blue</a>
+            <a href="#products" data-filter-link="watches" data-product="Titanium Edge">Titanium Edge</a>
+            <a href="#products" data-filter-link="watches" data-product="Aero Sport">Aero Sport</a>
+            <a href="#products" data-filter-link="watches" data-product="Silver Chrono">Silver Chrono</a>
+            <a href="#products" data-filter-link="watches" data-product="Urban Steel">Urban Steel</a>
+          </div>
+        </li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <a href="#products" class="nav-cta">Shop Now</a>
+    </nav>
+  </header>
+
+  <!-- HERO SLIDER (after menu bar) -->
+  <section class="hero-slider" id="home">
+    <div class="slider hero-slider-container" id="slider">
+      <div class="slide hero-slide active-slide">
+        <img src="https://images.unsplash.com/photo-1749831754129-3a84b9fdeb87?w=1600&q=85" alt="Luxury Chronograph">
+        <div class="hero-slide-overlay">
+          <div class="hero-slide-content">
+            <div class="eyebrow">New Season Collection</div>
+            <h1>Timeless <span class="gradient-text">Elegance</span><br>On Your Wrist</h1>
+            <p>Discover premium watches crafted with precision. Bold style, trusted quality, and service you can count on.</p>
+            <div class="hero-buttons">
+              <a href="#products" class="btn-primary">Explore Collection</a>
+              <a href="#collection" class="btn-outline">View Products</a>
+            </div>
+            <div class="hero-contact-card">
+              <div class="hero-contact-item">
+                <span class="hc-label">Call Us</span>
+                <a class="hc-value" href="tel:01515253203">01515253203</a>
+              </div>
+              <div class="hero-contact-item">
+                <span class="hc-label">Address</span>
+                <span class="hc-value">100ft, Madani Avenue, Dhaka-1212, Vatara, Noyabari</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide hero-slide">
+        <img src="https://images.unsplash.com/photo-1639006570490-79c0c53f1080?w=1600&q=85" alt="Ocean Explorer Watch">
+        <div class="hero-slide-overlay">
+          <div class="hero-slide-content">
+            <span class="slide-tag">Sport Collection</span>
+            <h2>Built for <span class="gradient-text">Adventure</span></h2>
+            <p>Durable, water-ready timepieces designed for performance and everyday confidence.</p>
+            <div class="hero-buttons">
+              <a href="#products" class="btn-primary">Shop Now</a>
+            </div>
+            <div class="hero-contact-card compact">
+              <div class="hero-contact-item">
+                <span class="hc-label">Call Us</span>
+                <a class="hc-value" href="tel:01515253203">01515253203</a>
+              </div>
+              <div class="hero-contact-item">
+                <span class="hc-label">Address</span>
+                <span class="hc-value">100ft, Madani Avenue, Dhaka-1212, Vatara, Noyabari</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide hero-slide">
+        <img src="https://images.unsplash.com/photo-1674208884812-cdc0b4bc1cf0?w=1600&q=85" alt="Classic Heritage Watch">
+        <div class="hero-slide-overlay">
+          <div class="hero-slide-content">
+            <span class="slide-tag">Heritage</span>
+            <h2>Classic <span class="gradient-text">Luxury</span></h2>
+            <p>Elegant designs with timeless character — perfect for gifts and special moments.</p>
+            <div class="hero-buttons">
+              <a href="#products" class="btn-primary">View Collection</a>
+            </div>
+            <div class="hero-contact-card compact">
+              <div class="hero-contact-item">
+                <span class="hc-label">Call Us</span>
+                <a class="hc-value" href="tel:01515253203">01515253203</a>
+              </div>
+              <div class="hero-contact-item">
+                <span class="hc-label">Address</span>
+                <span class="hc-value">100ft, Madani Avenue, Dhaka-1212, Vatara, Noyabari</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="slider-btn prev hero-nav" onclick="moveSlide(-1)" aria-label="Previous slide">&#10094;</button>
+    <button class="slider-btn next hero-nav" onclick="moveSlide(1)" aria-label="Next slide">&#10095;</button>
+    <div class="dots hero-dots" id="dots"></div>
+  </section>
+
+  <div id="collection"></div>
+
+  <!-- PRODUCTS -->
+  <section class="products" id="products">
+    <div class="section-header">
+      <span class="section-kicker">Shop the range</span>
+      <h2>Our Collection</h2>
+      <p>Curated selection of premium watches, with vibrant accents to match your personal style.</p>
+    </div>
+
+    <div class="filter-bar" aria-label="Product categories">
+      <button class="filter-btn active" data-filter="all" type="button">All</button>
+      <button class="filter-btn" data-filter="collection" type="button">Collection (5)</button>
+      <button class="filter-btn" data-filter="watches" type="button">Watches (5)</button>
+    </div>
+
+    <div class="product-grid">
+      <!-- Product 1 -->
+      <div class="product-card" data-category="collection">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1749831754129-3a84b9fdeb87?w=600&q=80" alt="Chronograph">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Collection</span>
+          <div class="brand">Chronos</div>
+          <h3>Midnight Pro</h3>
+          <div class="product-meta">
+            <div class="price">$2,450</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#ff6a00"></span><span style="background:#1f1f1f"></span><span style="background:#c0c0c0"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card" data-category="watches">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1639006570490-79c0c53f1080?w=600&q=80" alt="Diver">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Watches</span>
+          <div class="brand">Chronos</div>
+          <h3>Deep Blue</h3>
+          <div class="product-meta">
+            <div class="price">$3,890</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#00a6ff"></span><span style="background:#0f2a4a"></span><span style="background:#e6e6e6"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card" data-category="collection">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1674208884812-cdc0b4bc1cf0?w=600&q=80" alt="Dress Watch">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Collection</span>
+          <div class="brand">Chronos</div>
+          <h3>Heritage Gold</h3>
+          <div class="product-meta">
+            <div class="price">$4,200</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#f7b733"></span><span style="background:#8a5a2b"></span><span style="background:#f2e6d0"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card" data-category="watches">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1697130951674-11791defabb3?w=600&q=80" alt="Modern">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Watches</span>
+          <div class="brand">Chronos</div>
+          <h3>Titanium Edge</h3>
+          <div class="product-meta">
+            <div class="price">$2,980</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#7b2ff7"></span><span style="background:#7f8c8d"></span><span style="background:#dfe6e9"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card" data-category="collection">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1751437761644-460ae92e34c9?w=600&q=80" alt="Rose Gold">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Collection</span>
+          <div class="brand">Chronos</div>
+          <h3>Rose Elegance</h3>
+          <div class="product-meta">
+            <div class="price">$1,850</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#ff7eb3"></span><span style="background:#f6d1c1"></span><span style="background:#2d2d2d"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card" data-category="collection">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80" alt="Classic">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Collection</span>
+          <div class="brand">Chronos</div>
+          <h3>Classic White</h3>
+          <div class="product-meta">
+            <div class="price">$1,290</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#43e97b"></span><span style="background:#ffffff"></span><span style="background:#1f1f1f"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card" data-category="watches">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=600&q=80" alt="Sport Chronograph Watch">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Watches</span>
+          <div class="brand">Chronos</div>
+          <h3>Aero Sport</h3>
+          <div class="product-meta">
+            <div class="price">$2,150</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#ffd200"></span><span style="background:#1f1f1f"></span><span style="background:#ff6a00"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card" data-category="collection">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?w=600&q=80" alt="Classic Noir Watch">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Collection</span>
+          <div class="brand">Chronos</div>
+          <h3>Noir Classic</h3>
+          <div class="product-meta">
+            <div class="price">$3,250</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#667eea"></span><span style="background:#2d2d2d"></span><span style="background:#c0c0c0"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product-card" data-category="watches">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=600&q=80" alt="Silver Chrono Watch">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Watches</span>
+          <div class="brand">Chronos</div>
+          <h3>Silver Chrono</h3>
+          <div class="product-meta">
+            <div class="price">$2,690</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#00c6ff"></span><span style="background:#cfd8dc"></span><span style="background:#1f1f1f"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card" data-category="watches">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=600&q=80" alt="Urban Steel Watch">
+        </div>
+        <div class="product-info">
+          <span class="product-cat">Watches</span>
+          <div class="brand">Chronos</div>
+          <h3>Urban Steel</h3>
+          <div class="product-meta">
+            <div class="price">$1,990</div>
+            <div class="color-dots" aria-label="Available colors">
+              <span style="background:#7b2ff7"></span><span style="background:#90a4ae"></span><span style="background:#ffffff"></span>
+            </div>
+          </div>
+          <a href="#" class="btn-sm">View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="about">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">&#9881;</div>
+        <h4>Swiss Movement</h4>
+        <p>Every timepiece powered by precision Swiss automatic movements</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#9733;</div>
+        <h4>Lifetime Warranty</h4>
+        <p>Full manufacturer warranty and lifetime service support</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#9992;</div>
+        <h4>Free Shipping</h4>
+        <p>Complimentary insured worldwide delivery on all orders</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">&#10003;</div>
+        <h4>Authentic Only</h4>
+        <p>100% genuine watches with certificate of authenticity</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="newsletter-inner">
+      <div>
+        <span class="section-kicker">Stay in the loop</span>
+        <h3>Get colorful drops &amp; exclusive offers</h3>
+        <p>Be the first to know about new arrivals, limited editions, and special promotions curated for watch lovers.</p>
+      </div>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Subscribed!'; this.reset();">
+        <input type="email" placeholder="Enter your email" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="logo">CHRONOS</div>
+        <p>Crafting exceptional timepieces for those who appreciate true luxury and precision.</p>
+        <div class="footer-contact">
+          <p><strong>Address:</strong> 100ft, Madani Avenue, Dhaka-1212, Vatara, Noyabari</p>
+          <p><strong>Email:</strong> <a href="mailto:momincse71@gmail.com">momincse71@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:01515253203">01515253203</a></p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="#">All Watches</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">Limited Editions</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Contact Us</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns</a>
+        <a href="#">Warranty</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About Us</a>
+        <a href="#">Our Story</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Chronos Luxury Watches. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Slider functionality
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    const dotsContainer = document.getElementById('dots');
+
+    // Create dots
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    }
+
+    function updateSlider() {
+      document.getElementById('slider').style.transform = `translateX(-${currentSlide * 100}%)`;
+      document.querySelectorAll('.dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function moveSlide(dir) {
+      currentSlide = (currentSlide + dir + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+    }
+
+    // Auto play
+    setInterval(() => moveSlide(1), 5000);
+
+    // Product category filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card[data-category]');
+
+    function applyProductFilter(filter, highlightName) {
+      filterButtons.forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+      productCards.forEach(card => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !show);
+        card.style.outline = '';
+        card.style.outlineOffset = '';
+        if (show && highlightName) {
+          const name = card.querySelector('h3')?.textContent.trim();
+          if (name === highlightName) {
+            card.style.outline = '2px solid rgba(0,198,255,0.85)';
+            card.style.outlineOffset = '4px';
+            setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+          }
+        }
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => applyProductFilter(btn.dataset.filter || 'all'));
+    });
+
+    // Menu dropdown links: filter + scroll to products
+    document.querySelectorAll('[data-filter-link]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const filter = link.getAttribute('data-filter-link');
+        const product = link.getAttribute('data-product');
+        if (!filter) return;
+        e.preventDefault();
+        applyProductFilter(filter, product || null);
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
